@@ -72,7 +72,7 @@ MODULES = {
     "calendar_grid": {"min_tier": "full", "define": "SD_MOD_CALENDAR_GRID", "preview": True, "hello": ()},
     # The energy card's flow (module_energy_flow.h): power-flow-card-plus's circles, lines and running dots. Lite draws
     # the same moment as rows, one source to a row with its power (energy_rows.h). Nothing in its hello either.
-    "energy_flow": {"min_tier": "full", "define": "SD_MOD_ENERGY_FLOW", "preview": True, "hello": ()},
+    "energy_flow": {"min_tier": "lite", "define": "SD_MOD_ENERGY_FLOW", "preview": True, "hello": ()},
     # The screensaver on the settings page (docs/SCREENSAVER.md, "On the screen itself"): a card under Standby & night
     # with Show in standby, the step it shows first and the face of each step, which the app sends as op "saver_menu"
     # and changes on a tap (esphome.screen_saver_choice). Lite keeps the screensaver in the app alone. Not in the
