@@ -170,18 +170,33 @@ def _flash_mb(config):
     return int(str(CORE.data[KEY_ESP32][KEY_FLASH_SIZE]).removesuffix("MB"))
 
 
+
 def _tier(config):
     tier = modules.tier_for_flash(_flash_mb(config))
     cg.add_define(f"SD_TIER_{tier.upper()}")
-    for name in modules.modules_for(tier):
+
+    # Include the normal modules for this tier, plus any YAML overrides.
+    enabled_modules = list(dict.fromkeys(
+        modules.modules_for(tier) + config.get(CONF_MODULES, [])
+    ))
+
+    for name in enabled_modules:
         cg.add_define(modules.MODULES[name]["define"])
-    _LOGGER.info("Tier %s: %s", tier, ", ".join(modules.modules_for(tier)) or "no modules")
+
+    _LOGGER.info(
+        "Tier %s: %s",
+        tier,
+        ", ".join(enabled_modules) or "no modules"
+    )
+
     if CORE.is_esp32:
         from esphome.components.esp32 import add_idf_sdkconfig_option
-
-        own = ((CORE.config.get("esp32") or {}).get("framework") or {}).get("sdkconfig_options") or {}
+        own = ((CORE.config.get("esp32") or {}).get("framework") or {}).get(
+            "sdkconfig_options"
+        ) or {}
         for name, value in modules.sdkconfig_for(tier, own).items():
             add_idf_sdkconfig_option(name, value)
+
 
 
 # ---- The ESP32-P4 boards' network (docs/CAMERA.md, "Live on the P4 boards") ----
