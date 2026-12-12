@@ -175,7 +175,7 @@ def _tier(config):
     tier = modules.tier_for_flash(_flash_mb(config))
     cg.add_define(f"SD_TIER_{tier.upper()}")
 
-    # Include the normal modules for this tier, plus any YAML overrides.
+    #  Include the normal modules for this tier, plus any YAML overrides.
     enabled_modules = list(dict.fromkeys(
         modules.modules_for(tier) + config.get(CONF_MODULES, [])
     ))
