@@ -50,13 +50,17 @@ def _esphome_of_the_app(config):
     if not esphome_series.fits(__version__):
         raise cv.Invalid(esphome_series.refusal(__version__))
     return config
-
+    
+CONF_MODULES = "modules"
 
 CONFIG_SCHEMA = cv.All(cv.Schema({
     cv.Optional(CONF_LANGUAGE, default="en"): _language,
     # The flash a host build stands in for (tools/render/host.py), which has no esp32 block to read it from.
     cv.Optional(CONF_FLASH_MB): cv.positive_int,
     cv.Optional(CONF_CAMERA_ORIENTATION, default=0): _camera_orientation,
+    cv.Optional(CONF_MODULES, default=[]): cv.ensure_list(
+        cv.one_of(*modules.MODULES.keys())
+    ),
 }), _esphome_of_the_app)
 
 
